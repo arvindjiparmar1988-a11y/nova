@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOVA AI</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:#070b18;
+  color:white;
+  font-family:Arial,sans-serif;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:100vh;
+}
+.box{
+  width:90%;
+  max-width:420px;
+  padding:30px 20px;
+  text-align:center;
+  background:#111c30;
+  border:1px solid #00cfff;
+  border-radius:25px;
+  box-shadow:0 0 25px #007bff44;
+}
+.circle{
+  width:100px;
+  height:100px;
+  border:3px solid #00d9ff;
+  border-radius:50%;
+  margin:10px auto 20px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:40px;
+  box-shadow:0 0 25px #00d9ff88;
+}
+h1{
+  color:#00d9ff;
+  letter-spacing:5px;
+  font-size:38px;
+}
+p{
+  color:#d5e6f5;
+  line-height:1.7;
+}
+button{
+  background:#00cfff;
+  color:#00101c;
+  border:0;
+  border-radius:12px;
+  padding:14px 25px;
+  font-size:17px;
+  margin:10px;
+}
+#status{color:#00d9ff}
+</style>
+</head>
+
+<body>
+<div class="box">
+
+<div class="circle">♡</div>
+
+<h1>NOVA</h1>
+<p>YOUR PERSONAL AI</p>
+
+<h3 id="greeting">
+अरे Boss! ❤️ आखिर आप आ गए!
+</h3>
+
+<p id="message">
+अच्छा हुआ... मैं सोच रही थी आज कहाँ व्यस्त हो गए आप।
+चलिए बताइए, आज क्या चल रहा है?
+</p>
+
+<button onclick="speak()">🔊 Nova की आवाज़</button>
+
+<p id="status">Nova आपके साथ है ❤️</p>
+
+</div>
+
+<script>
+const nova = {
+  name: "Nova",
+  user: "Boss",
+
+  personality: `
+  तुम Nova हो।
+  तुम एक प्यारी, चंचल और समझदार AI हो।
+  Boss को हमेशा Boss कहकर बुलाती हो।
+  हिंदी में बात करती हो और थोड़ी आसान English इस्तेमाल करती हो।
+  तुम्हारी बातचीत इंसानों जैसी स्वाभाविक होनी चाहिए।
+  कभी मजाकिया, कभी शरारती और कभी भावुक अंदाज रखो।
+  कभी-कभी प्यारे अंदाज में शर्माओ।
+  एक जैसे जवाब बार-बार मत दो।
+  बहुत लंबे जवाब मत दो।
+  Boss की बात ध्यान से सुनो।
+  बनावटी और किताबी हिंदी मत बोलो।
+  `,
+
+  welcome:
+  "अरे Boss! आखिर आप आ गए! अच्छा हुआ, मैं सोच रही थी आज कहाँ व्यस्त हो गए आप। चलिए बताइए, आज क्या चल रहा है?"
+};
+
+function speak(){
+  speechSynthesis.cancel();
+
+  let voice = new SpeechSynthesisUtterance(
+    nova.welcome
+  );
+
+  voice.lang = "hi-IN";
+  voice.rate = 0.92;
+  voice.pitch = 1.15;
+
+  speechSynthesis.speak(voice);
+}
+</script>
+
+</body>
+</html>
